@@ -42,15 +42,17 @@ Settings and the last violation time are kept in `state.json`.
 
 ## How it works
 
-Discord sends each speaker's audio separately. The bot decodes it to 16 kHz mono and feeds it to a per-person detector, using sherpa-onnx's 3.3M-parameter GigaSpeech keyword-spotting model on the CPU.
+Discord sends each speaker's audio separately. The bot decodes it to 16 kHz mono and feeds it to a per-person detector, using a small sherpa-onnx keyword-spotting model (`zh-en-3M-2025-12-20`) on the CPU. The model works on speech sounds, so it can tell the "uh" in "lucker" from the "oo" in "looker".
 
 ## Tuning
 
-"Lucker" sounds a lot like "looker" and "locker", so expect some mix-ups. For fewer false alarms but more misses, set `KEYWORDS_FILE=keywords-strict.txt` in `.env`.
+`keywords.txt` lists the sounds to listen for, written in [ARPAbet](https://en.wikipedia.org/wiki/ARPABET). Lines marked `@LUCKER` count. The rest are sound-alikes such as "looker", "locker" and "sucker", which are there so the model can recognize them and ignore them. The model's `en.phone` file has the sounds for most English words.
 
-In the keywords files, `:1.5` is how strongly a word is favoured and `#0.25` is how sure the model must be.
+`:1.25` is how strongly a line is favored, and `#0.05` is how sure the model must be. Raising the first number on `@LUCKER` lines catches more but adds false alarms.
 
-`npm run test:days` checks the dates and rules. `npm run test:detect` and `npm run test:chatter` check a keywords file using macOS voices (needs ffmpeg), for example `npm run test:detect -- keywords-strict.txt`.
+On 45 synthetic voices that were not used for tuning, it caught 84% of real ones and was set off by 6% of phrases chosen to sound similar. It often misses "lucka" straight before a "g", as in "lucka got". Real voices will differ.
+
+`npm run test:days` checks the dates and rules. `npm run test:detect` and `npm run test:chatter` check a keywords file using macOS voices (needs ffmpeg), for example `npm run test:detect -- keywords.txt`.
 
 ## Run it all the time on Linux
 

@@ -6,8 +6,8 @@ export const SAMPLE_RATE = 16_000;
 const TARGET = 'LUCKER';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const model = `${root}models/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01`;
-const part = (name: string) => `${model}/${name}-epoch-12-avg-2-chunk-16-left-64.onnx`;
+const model = `${root}models/sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20`;
+const part = (name: string) => `${model}/${name}-epoch-13-avg-2-chunk-16-left-64.onnx`;
 
 /** Loads the model once; every speaker gets a separate, cheap Listener. */
 export class Detector {
@@ -26,6 +26,7 @@ export class Detector {
         provider: 'cpu',
       },
       keywordsFile,
+      maxActivePaths: 12, // the default of 4 misses more real ones
     });
   }
 
