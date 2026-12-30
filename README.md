@@ -62,3 +62,7 @@ With the project in `~/projects/lucker-bot` and set up as above:
     systemctl --user enable --now lucker-bot
 
 It restarts after a crash or reboot (reboot needs `loginctl enable-linger` once). See what it's doing with `journalctl --user -u lucker-bot -f`. Only run one copy at a time, or every violation is posted twice.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The speech model is downloaded separately and has its own terms.
