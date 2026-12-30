@@ -1,0 +1,11 @@
+[Unit]
+Description=Lucker Discord bot
+
+[Service]
+WorkingDirectory=%h/projects/lucker-bot
+ExecStart=/home/agent/.local/bin/node --env-file=.env --import tsx src/index.ts
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target
